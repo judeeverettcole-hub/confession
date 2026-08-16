@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Dewa</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#777;
+    color:#222
+}
+
+body:before,
+body:after{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    border-radius:45%;
+    background:#ffffff1a;
+    filter:blur(45px);
+    z-index:0;
+    animation:w 12s ease-in-out infinite
+}
+
+body:before{
+    left:-300px;
+    top:-300px
+}
+
+body:after{
+    right:-300px;
+    bottom:-300px;
+    animation-delay:-6s
+}
+
+@keyframes w{
+    50%{
+        transform:translate(80px,50px) rotate(180deg) scale(1.2)
+    }
+}
+
+.app{
+    position:relative;
+    width:min(900px,92vw);
+    height:min(620px,86vh);
+    margin:auto;
+    top:50%;
+    transform:translateY(-50%);
+    background:#d8d8d8;
+    border:9px solid #292929;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 25px 60px #0007;
+    z-index:2
+}
+
+.browser{
+    height:38px;
+    background:#303030;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:0 12px
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#999
+}
+
+.address{
+    height:20px;
+    flex:1;
+    margin-left:15px;
+    background:#555;
+    border-radius:20px
+}
+
+.progress{
+    position:absolute;
+    left:0;
+    top:38px;
+    height:3px;
+    background:#222;
+    width:0;
+    z-index:20;
+    transition:.4s
+}
+
+.page{
+    position:absolute;
+    left:0;
+    top:38px;
+    width:100%;
+    height:calc(100% - 38px);
+    display:none;
+    overflow:hidden
+}
+
+.page.active{
+    display:flex;
+    align-items:center;
+    justify-content:center
+}
+
+.center{
+    text-align:center
+}
+
+.script{
+    font:italic clamp(48px,8vw,82px) Georgia,serif
+}
+
+.subtitle{
+    margin-top:12px;
+    color:#666;
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase
+}
+
+.phone{
+    font-size:65px;
+    margin-top:25px;
+    animation:ring 2s infinite
+}
+
+@keyframes ring{
+    10%{transform:rotate(-10deg)}
+    20%{transform:rotate(10deg)}
+    30%{transform:rotate(-8deg)}
+    40%{transform:rotate(8deg)}
+    50%,100%{transform:rotate(0)}
+}
+
+.memory,
+.chat{
+    width:92%;
+    max-width:720px;
+    text-align:center
+}
+
+.title,
+.chat-title{
+    font:italic clamp(30px,5vw,45px) Georgia,serif;
+    margin-bottom:22px
+}
+
+.memory-row,
+.chat-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px
+}
+
+.polaroid{
+    width:150px;
+    padding:8px 8px 20px;
+    background:#f7f7f7;
+    box-shadow:0 12px 25px #0004
+}
+
+.polaroid:first-child{
+    transform:rotate(-5deg)
+}
+
+.polaroid:last-child{
+    transform:rotate(5deg)
+}
+
+.polaroid img{
+    width:100%;
+    height:145px;
+    object-fit:cover
+}
+
+.polaroid p,
+.chat-photo p{
+    font:13px Georgia,serif;
+    margin-top:8px
+}
+
+.video{
+    width:230px;
+    padding:5px;
+    background:#222;
+    border-radius:10px
+}
+
+.video video{
+    display:block;
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:7px;
+    background:#111
+}
+
+.page2{
+    background:#cecece
+}
+
+.page3,
+.page4{
+    background:#d8d8d8
+}
+
+.chat-row{
+    gap:30px
+}
+
+.chat-photo{
+    width:210px;
+    padding:9px 9px 25px;
+    background:#f5f5f5;
+    box-shadow:0 14px 25px #0004;
+    transition:.3s
+}
+
+.chat-photo:first-child{
+    transform:rotate(-5deg)
+}
+
+.chat-photo:last-child{
+    transform:rotate(5deg)
+}
+
+.chat-photo:hover{
+    transform:scale(1.06) rotate(0)
+}
+
+.chat-photo img{
+    width:100%;
+    height:200px;
+    object-fit:cover
+}
+
+.words{
+    width:min(650px,86%);
+    padding:42px 38px;
+    text-align:center;
+    background:#ffffffaa;
+    border-radius:20px;
+    box-shadow:0 15px 35px #0003
+}
+
+.words-small{
+    color:#777;
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase
+}
+
+.words h1{
+    font:italic 42px Georgia,serif;
+    margin:15px 0 20px
+}
+
+.words p{
+    font-size:15px;
+    line-height:1.9;
+    color:#444
+}
+
+.words p+p{
+    margin-top:10px
+}
+
+.page5{
+    background:linear-gradient(135deg,#555,#888);
+    color:white
+}
+
+.question-box{
+    width:min(520px,86%);
+    padding:40px 30px;
+    text-align:center;
+    background:#141414b8;
+    border-radius:18px
+}
+
+.question{
+    font:italic clamp(32px,5vw,48px) Georgia,serif;
+    line-height:1.2;
+    margin:18px 0 30px
+}
+
+.answers{
+    display:flex;
+    justify-content:center;
+    gap:15px
+}
+
+.answers button{
+    padding:12px 32px;
+    background:transparent;
+    color:white;
+    border:1px solid #aaa;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s
+}
+
+.answers button:hover{
+    background:white;
+    color:#222;
+    transform:scale(1.05)
+}
+
+.final{
+    text-align:center
+}
+
+.final h1{
+    font:italic clamp(45px,7vw,75px) Georgia,serif
+}
+
+.big-heart{
+    font-size:70px;
+    margin:20px;
+    animation:beat 1.2s infinite
+}
+
+.final p{
+    color:#666;
+    line-height:1.7
+}
+
+@keyframes beat{
+    50%{
+        transform:scale(1.2)
+    }
+}
+
+.nav{
+    position:absolute;
+    left:0;
+    bottom:10px;
+    width:100%;
+    padding:0 18px;
+    display:flex;
+    justify-content:space-between;
+    z-index:10
+}
+
+.nav button{
+    border:0;
+    background:transparent;
+    color:#333;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    padding:8px
+}
+
+.page5 .nav button{
+    color:white
+}
+
+.heart{
+    position:fixed;
+    bottom:-30px;
+    z-index:1;
+    pointer-events:none;
+    animation:float 6s linear forwards
+}
+
+@keyframes float{
+    15%{
+        opacity:1
+    }
+
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0
+    }
+}
+
+@media(max-width:650px){
+
+    .app{
+        width:100vw;
+        height:100vh;
+        top:0;
+        transform:none;
+        border:0;
+        border-radius:0
+    }
+
+    .browser{
+        height:34px
+    }
+
+    .progress{
+        top:34px
+    }
+
+    .page{
+        top:34px;
+        height:calc(100% - 34px)
+    }
+
+    .script{
+        font-size:52px
+    }
+
+    .phone{
+        font-size:55px
+    }
+
+    .memory-row{
+        gap:6px
+    }
+
+    .polaroid{
+        width:100px;
+        padding:5px 5px 14px
+    }
+
+    .polaroid img{
+        height:105px
+    }
+
+    .polaroid p{
+        font-size:9px
+    }
+
+    .video{
+        width:125px
+    }
+
+    .video video{
+        height:175px
+    }
+
+    .chat-row{
+        gap:10px
+    }
+
+    .chat-photo{
+        width:145px;
+        padding:6px 6px 17px
+    }
+
+    .chat-photo img{
+        height:155px
+    }
+
+    .chat-photo p{
+        font-size:10px
+    }
+
+    .words{
+        width:88%;
+        padding:30px 20px
+    }
+
+    .words h1{
+        font-size:35px
+    }
+
+    .words p{
+        font-size:13px;
+        line-height:1.8
+    }
+
+    .question-box{
+        width:88%;
+        padding:34px 20px
+    }
+
+    .question{
+        font-size:34px
+    }
+
+    .answers button{
+        min-width:105px;
+        padding:12px 20px
+    }
+
+    .nav{
+        bottom:12px;
+        padding:0 12px
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="browser">
+        <i class="dot"></i>
+        <i class="dot"></i>
+        <i class="dot"></i>
+        <div class="address"></div>
+    </div>
+
+    <div class="progress" id="progress"></div>
+
+    <!-- PAGE 1 -->
+    <section class="page page1 active">
+
+        <div class="center">
+            <div class="script">CONFESSION</div>
+            <div class="subtitle">a little memory of us</div>
+            <div class="phone">☎</div>
+        </div>
+
+        <div class="nav">
+            <button onclick="prevPage()">← Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page page2">
+
+        <div class="memory">
+
+            <div class="title">Little Memories</div>
+
+            <div class="memory-row">
+
+                <div class="polaroid">
+                    <img src="fotbar.jpeg" alt="Foto bersama">
+                    <p>fotbar yang aku buat</p>
+                </div>
+
+                <div class="video">
+                    <video controls playsinline>
+                        <source src="jj.mp4" type="video/mp4">
+                        Browser kamu tidak mendukung video.
+                    </video>
+                </div>
+
+                <div class="polaroid">
+                    <img src="awal.jpeg" alt="First memory">
+                    <p>first time manggil aku baby, agak shock</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav">
+            <button onclick="prevPage()">← Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page page3">
+
+        <div class="chat">
+
+            <div class="chat-title">First Chat</div>
+
+            <div class="chat-row">
+
+                <div class="chat-photo">
+                    <img src="awal kenal 1.jpeg" alt="Our first chat">
+                    <p>our first chat</p>
+                </div>
+
+                <div class="chat-photo">
+                    <img src="awal kenal 2.jpeg" alt="First conversation">
+                    <p>still remember this</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav">
+            <button onclick="prevPage()">← Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page page4">
+
+        <div class="words">
+
+            <div class="words-small">something i want to say</div>
+
+            <h1>For You Dewa</h1>
+
+            <p>Aku sebenarnya nggak tahu harus mulai dari mana.</p>
+
+            <p>
+                Tapi dari sekian banyak orang yang aku kenal,
+                entah kenapa kamu jadi seseorang yang paling sering
+                ada di pikiranku.
+            </p>
+
+            <p>
+                Jadi sebelum aku menanyakan sesuatu, aku cuma mau bilang...
+                aku jatuh hati sama kamu. Jawab pertanyaan nanti sesuai
+                perasaan kamu ke aku ya, aku nggak memaksa.
+            </p>
+
+            <p>
+                Ada satu hal yang sebenarnya ingin aku tanyakan dari kemarin.
+            </p>
+
+        </div>
+
+        <div class="nav">
+            <button onclick="prevPage()">← Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+
+    </section>
+
+    <!-- PAGE 5 -->
+    <section class="page page5">
+
+        <div class="question-box">
+
+            <small>one last question...</small>
+
+            <div class="question">
+                Apakah kamu mau saling mengenal lebih dalam satu sama lain?
+            </div>
+
+            <div class="answers">
+                <button onclick="answerYes()">YES</button>
+                <button onclick="answerNo()">NO</button>
+            </div>
+
+        </div>
+
+        <div class="nav">
+            <button onclick="prevPage()">← Back</button>
+            <span></span>
+        </div>
+
+    </section>
+
+    <!-- PAGE 6 -->
+    <section class="page page6">
+
+        <div class="final">
+
+            <h1>Thank You ♡</h1>
+
+            <div class="big-heart">♡</div>
+
+            <p>
+                Whatever your answer is,<br>
+                I'm glad you know how I feel.
+            </p>
+
+        </div>
+
+        <div class="nav">
+            <button onclick="prevPage()">← Back</button>
+            <button onclick="restart()">↻ Again</button>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+const progress = document.getElementById("progress");
+
+
+/* =========================
+   PINDAH HALAMAN
+========================= */
+
+function showPage(n) {
+
+    n = Math.max(0, Math.min(n, pages.length - 1));
+
+    currentPage = n;
+
+    pages.forEach((page, index) => {
+        page.classList.toggle("active", index === n);
+    });
+
+    progress.style.width =
+        ((n + 1) / pages.length * 100) + "%";
+}
+
+
+function nextPage() {
+
+    if (currentPage < pages.length - 1) {
+
+        showPage(currentPage + 1);
+
+        heartBurst();
+    }
+}
+
+
+function prevPage() {
+
+    if (currentPage > 0) {
+
+        showPage(currentPage - 1);
+    }
+}
+
+
+function restart() {
+
+    showPage(0);
+}
+
+
+/* =========================
+   WHATSAPP
+========================= */
+
+/*
+   GANTI NOMOR DI BAWAH
+   kalau nomor tujuan berbeda.
+
+   Format:
+   628xxxxxxxxxx
+
+   Jangan pakai:
+   +62
+   spasi
+   tanda -
+*/
+
+const nomorWhatsApp = "628131827502";
+
+
+function answerYes() {
+
+    const pesan =
+        "kala boleh, mau";
+
+    const link =
+        "https://wa.me/" +
+        nomorWhatsApp +
+        "?text=" +
+        encodeURIComponent(pesan);
+
+    window.location.href = link;
+}
+
+
+function answerNo() {
+
+    const pesan =
+        "maaf";
+
+    const link =
+        "https://wa.me/" +
+        nomorWhatsApp +
+        "?text=" +
+        encodeURIComponent(pesan);
+
+    window.location.href = link;
+}
+
+
+/* =========================
+   HEART ANIMATION
+========================= */
+
+function createHeart() {
+
+    const h = document.createElement("div");
+
+    h.className = "heart";
+
+    h.textContent =
+        ["♡", "♥", "❤"][
+            Math.floor(Math.random() * 3)
+        ];
+
+    h.style.left =
+        Math.random() * 100 + "vw";
+
+    h.style.fontSize =
+        15 + Math.random() * 20 + "px";
+
+    document.body.appendChild(h);
+
+    setTimeout(() => {
+        h.remove();
+    }, 6000);
+}
+
+
+function heartBurst() {
+
+    for (let i = 0; i < 10; i++) {
+
+        setTimeout(createHeart, i * 70);
+    }
+}
+
+
+/* =========================
+   KEYBOARD
+========================= */
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "ArrowRight") {
+        nextPage();
+    }
+
+    if (e.key === "ArrowLeft") {
+        prevPage();
+    }
+
+});
+
+
+/* =========================
+   MULAI
+========================= */
+
+showPage(0);
+
+setInterval(createHeart, 1200);
+
+</script>
+
+</body>
+</html>
